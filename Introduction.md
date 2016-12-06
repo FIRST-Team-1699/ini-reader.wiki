@@ -6,9 +6,11 @@ It all started a long time ago, pre-2011-ish, when our team used LabVIEW to code
 
 *Fast-forward to 2016*
 
-We moved to Java, mostly because the aforementioned mentor had moved, and was no longer with our team. We were left with a senior who barely knew LabVIEW, but knew Java and Python relatively well ([@thatging3rkid](https://github.com/thatging3rkid)), and a freshman that knew Java ([@squirlemaster42](https://github.com/squirlemaster42)), and a couple bins of electronics.
+We moved to Java, mostly because the aforementioned mentor had moved, and was no longer with our team. We were left with a senior who barely knew LabVIEW, but knew Java and Python relatively well ([@thatging3rkid](https://github.com/thatging3rkid)), and a freshman that knew Java ([@squirlemaster42](https://github.com/squirlemaster42)), and a couple bins of electronics. After learning WPILib for Java, we set off programming the robot. But, we did not have a program to save data onto the RIO. Hence, the ini-reader for Java was born. But, after it's usage in two districts and the NE District Championship, it seemed kinda useless. Java compiles in 20 seconds, so you could just change a value, recompile, and everything was good. So, I ([@thatging3rkid](https://github.com/thatging3rkid)), set out to make the ini-reader great again!
 
 ## `ConfigFile`
+
+The `ConfigFile` is the centerpiece of the new ini-reader. It essentially is a big List of `ConfigSection` objects, which in turn contain `ConfigLine` objects. In older code, usually there were multiple configuration files stored on the RIO at any point (I think we had 8 or 9 at the Hartford District), and multiple `iniReader` objects (one for each file). Now (in convention), only one `ConfigFile` object with one configuration file is used on the RIO at any point in time. 
 
 # `ConfigSection` and `ConfigLine`
 
