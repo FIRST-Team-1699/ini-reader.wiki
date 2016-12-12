@@ -12,5 +12,15 @@ We moved to Java, mostly because the aforementioned mentor had moved, and was no
 
 The `ConfigFile` is the centerpiece of the new ini-reader. It essentially is a big List of `ConfigSection` objects, which in turn contain `ConfigLine` objects. In older code, usually there were multiple configuration files stored on the RIO at any point (I think we had 8 or 9 at the Hartford District), and multiple `iniReader` objects (one for each file). Now (in convention), only one `ConfigFile` object with one configuration file is used on the RIO at any point in time. 
 
+To create a `ConfigFile`, you can do:
+
+
+`ConfigFile c1 = new ConfigFile(); // looks for a file at /home/lvuser/1699-config.ini`
+
+`ConfigFile c2 = new ConfigFile("/home/javauser/1799-config.ini"); // looks for a file at /home/lvuser/1799-config.ini`
+
+`ConfigFile c3 = new ConfigFile(new File("C:\\1699-config.ini")); // looks for a file at C:\1699-config.ini`
+
+
 # `ConfigSection` and `ConfigLine`
 
