@@ -14,13 +14,52 @@ The `ConfigFile` is the centerpiece of the new ini-reader. It essentially is a b
 
 To create a `ConfigFile`, you can do:
 
+```java
+ConfigFile c1 = new ConfigFile(); // looks for a file at /home/lvuser/1699-config.ini
 
-`ConfigFile c1 = new ConfigFile(); // looks for a file at /home/lvuser/1699-config.ini`
+ConfigFile c2 = new ConfigFile("/home/javauser/1799-config.ini"); // looks for a file at /home/lvuser/1799-config.ini
 
-`ConfigFile c2 = new ConfigFile("/home/javauser/1799-config.ini"); // looks for a file at /home/lvuser/1799-config.ini`
+ConfigFile c3 = new ConfigFile(new File("C:\\1699-config.ini")); // looks for a file at C:\1699-config.ini
+```
 
-`ConfigFile c3 = new ConfigFile(new File("C:\\1699-config.ini")); // looks for a file at C:\1699-config.ini`
+This creates three `ConfigFile` objects and reads in the contents of those files. As you can see, you can provide a `File`, which is recommended, because a you can make sure the file exists before reading it, a `String` (the `String` constructor just makes a `File` at the specified location), or nothing, which is not recommended, but it's there. Also, because `File` objects are used, you can use it on any system that has Java support (Windows, Linux, or the Linux-RTOS used on the RIO). 
 
+Here is a code snippet for the recommended constructor:
+
+```java
+File f = new File("/home/lvuser/robot-config.ini"); // make a File object
+if (!f.isFile()) { // Check if the File is actually a file
+    System.err.println("Specified file is not a file: " + f.getAbsolutePath()); // Print error message
+    f.getParentFile().mkdirs(); // Make any parent directories
+    f.createNewFile(); // Make a new empty file at the specified location
+ConfigFile cf = new ConfigFile(f);    
+```
+
+By making sure that the file exists, and making it if it does not, then the code won't crash. **If you give the `ConfigFile` a `File` or `String` path that does not exists, then your code may crash** 
 
 # `ConfigSection` and `ConfigLine`
 
+Now that you have created a `ConfigFile` object, you can start reading values. For this section, we'll use this .ini file:
+
+```ini
+# find all the Top Gear references!
+value1 = 1
+SPEED = .92743
+power = true
+autonomous = {forward, 2, stop, 0, turn, 45, shoot, 1, stop, 0}
+
+[intake]
+pid_p = .1
+pid_i = .02
+pid_d = 0
+motors = 4
+v8_motors = false
+```
+
+First, we need to get at the two `ConfigSection` objects that contain the values. To do this, we have two options (assuming that we used the code above to initialize a `ConfigFile`):
+
+```java
+...
+ConfigSection global = cf.getSection("global");
+ConfigSection intake = cf.getSection("intake");
+```
