@@ -42,6 +42,9 @@ By making sure that the file exists, and making it if it does not, then the code
 
 # `ConfigSection` and `ConfigLine`
 
+Side note: this version of ini-reader sticks to the "definition" for ini files. The syntax can be found [here](https://en.wikipedia.org/wiki/INI_file).
+
+
 Now that you have created a `ConfigFile` object, you can start reading values. For this section, we'll use this .ini file:
 
 ```ini
